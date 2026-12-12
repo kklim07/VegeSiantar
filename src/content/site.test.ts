@@ -21,11 +21,10 @@ describe('siteContent', () => {
     }
   });
 
-  it('does not promise unverified delivery arrangements to partners', () => {
-    const partnership = siteContent.offers.find((offer) => offer.id === 'kemitraan');
+  it('keeps public offer copy general rather than making resale claims', () => {
+    const offerCopy = siteContent.offers.map((offer) => `${offer.title} ${offer.description}`).join(' ');
 
-    expect(partnership?.description).toContain('Kami menyediakan makanan siap jual');
-    expect(partnership?.description).not.toContain('Kami kirim');
+    expect(offerCopy).not.toMatch(/reseller|franchise|merek usaha sendiri|siap jual/i);
   });
 
   it('keeps four photo-ready favorite menu entries available for the menu list', () => {

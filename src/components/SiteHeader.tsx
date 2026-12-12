@@ -8,15 +8,27 @@ export type NavigationLink = {
 type SiteHeaderProps = {
   brandName: string;
   links: readonly Readonly<NavigationLink>[];
+  homeHref?: string;
+  action?: Readonly<NavigationLink>;
 };
 
-export function SiteHeader({ brandName, links }: SiteHeaderProps) {
+export function SiteHeader({
+  brandName,
+  links,
+  homeHref = '#utama',
+  action,
+}: SiteHeaderProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   const navigationId = 'site-navigation';
 
   return (
     <header className="site-header">
-      <a className="site-header__brand" href="#utama" aria-label={`${brandName} beranda`}>
+      <a
+        className="site-header__brand"
+        href={homeHref}
+        aria-label={`${brandName} beranda`}
+        onClick={() => setMenuOpen(false)}
+      >
         <span className="site-header__leaf" aria-hidden="true" />
         <span>{brandName}</span>
       </a>
@@ -28,9 +40,18 @@ export function SiteHeader({ brandName, links }: SiteHeaderProps) {
         aria-label={menuOpen ? 'Tutup menu' : 'Buka menu'}
         onClick={() => setMenuOpen((open) => !open)}
       >
-        <span aria-hidden="true">{menuOpen ? '×' : '☰'}</span>
+        <span className="site-header__menu-icon" aria-hidden="true">
+          <span />
+          <span />
+          <span />
+        </span>
       </button>
-      <nav id={navigationId} className="site-header__navigation" data-open={menuOpen} aria-label="Navigasi utama">
+      <nav
+        id={navigationId}
+        className="site-header__navigation"
+        data-open={menuOpen}
+        aria-label="Navigasi utama"
+      >
         <ul>
           {links.map((link) => (
             <li key={link.href}>
@@ -41,6 +62,11 @@ export function SiteHeader({ brandName, links }: SiteHeaderProps) {
           ))}
         </ul>
       </nav>
+      {action ? (
+        <a className="site-header__action" href={action.href} onClick={() => setMenuOpen(false)}>
+          {action.label}
+        </a>
+      ) : null}
     </header>
   );
 }

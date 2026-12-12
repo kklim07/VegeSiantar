@@ -35,15 +35,17 @@ export const siteContent = {
     instagramUrl: 'https://www.instagram.com/rmsiantarvegetarian/',
   } satisfies ContactDetails,
   navigation: [
+    { href: '/favoritesmenu', label: 'Menu Favorit' },
     { href: '#prasmanan', label: 'Prasmanan' },
-    { href: '#katering', label: 'Katering & Acara' },
-    { href: '#kemitraan', label: 'Kemitraan' },
-    { href: '#lokasi', label: 'Lokasi' },
+    { href: '#katering', label: 'Katering' },
+    { href: '#kontak', label: 'Kontak' },
   ],
+  favoritesNavigation: [{ href: '/', label: 'Beranda' }],
+  headerAction: { href: '#kontak', label: 'Hubungi Kami' },
   hero: {
     title: 'Vegetarian yang terasa seperti rumah.',
     description:
-      'Prasmanan hangat untuk makan sehari-hari, katering acara, dan peluang usaha Anda.',
+      'Prasmanan hangat untuk makan sehari-hari dan hidangan vegetarian untuk berbagai acara.',
   },
   promise: [
     {
@@ -74,9 +76,9 @@ export const siteContent = {
     },
     {
       id: 'kemitraan',
-      title: 'Kemitraan Usaha',
+      title: 'Pilihan untuk Berbagi',
       description:
-        'Kami menyediakan makanan siap jual; Anda dapat menyajikannya dengan merek usaha sendiri.',
+        'Hidangan vegetarian yang dapat disiapkan untuk berbagai kebutuhan makan bersama.',
     },
   ] satisfies Offer[],
   favorites: [
