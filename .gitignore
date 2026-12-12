@@ -1,8 +1,8 @@
 node_modules/
 dist/
-.wrangler/
-.superpowers/
-.DS_Store
-.pnpm-store/
+dist-ssr/
 .vite/
-
+.wrangler/
+.pnpm-store/
+.DS_Store
+yarn.lock
