@@ -89,7 +89,7 @@ export function App() {
             </div>
             <div className="offer-grid">
               {siteContent.offers.map((offer, index) => (
-                <article className="offer-card" id={offer.id} key={offer.id}>
+                <article className="offer-card" data-offer={offer.id} key={offer.id}>
                   <span className="offer-card__symbol" aria-hidden="true">
                     {offerSymbols[index]}
                   </span>

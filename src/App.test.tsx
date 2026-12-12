@@ -34,4 +34,13 @@ describe('App', () => {
     );
     expect(screen.queryByRole('form')).not.toBeInTheDocument();
   });
+
+  it('gives each navigation destination one unique section target', () => {
+    render(<App />);
+
+    for (const link of siteContent.navigation) {
+      const targetId = link.href.slice(1);
+      expect(document.querySelectorAll(`#${targetId}`)).toHaveLength(1);
+    }
+  });
 });
