@@ -27,6 +27,16 @@ describe('siteContent', () => {
     expect(offerCopy).not.toMatch(/reseller|franchise|merek usaha sendiri|siap jual/i);
   });
 
+  it('keeps public copy and hero actions editable without qualitative food claims', () => {
+    expect(JSON.stringify(siteContent)).not.toMatch(
+      /hangat|akrab|mudah|lezat|mengenyangkan|memuaskan|tanpa daging|tanpa ikan/i,
+    );
+    expect(siteContent.heroActions).toEqual({
+      menu: { href: '/favoritesmenu', label: 'Lihat menu favorit' },
+      contact: { href: '#kontak', label: 'Hubungi kami' },
+    });
+  });
+
   it('keeps four photo-ready favorite menu entries available for the menu list', () => {
     const favorites = siteContent.favorites;
 

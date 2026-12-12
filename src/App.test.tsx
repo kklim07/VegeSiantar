@@ -19,9 +19,17 @@ describe('App', () => {
     expect(
       screen.getByRole('heading', { level: 1, name: siteContent.hero.title }),
     ).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Lihat menu favorit' })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: siteContent.heroActions.menu.label })).toHaveAttribute(
       'href',
-      '/favoritesmenu',
+      siteContent.heroActions.menu.href,
+    );
+  });
+
+  it('keeps rendered public copy free from unverified qualitative food claims', () => {
+    renderAt('/');
+
+    expect(document.body).not.toHaveTextContent(
+      /hangat|akrab|mudah|lezat|mengenyangkan|memuaskan|tanpa daging|tanpa ikan/i,
     );
   });
 

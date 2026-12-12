@@ -34,6 +34,9 @@ describe('menu-paper visual contract', () => {
     expect(styles).toContain('.contact-section');
     expect(styles).toContain('grid-template-columns: 1fr;');
     expect(styles).not.toContain('linear-gradient');
+    expect(styles).toMatch(
+      /\.site-header__brand,\s*\.site-footer__brand\s*\{[^}]*display: inline-flex;[^}]*align-items: center;[^}]*min-height: 44px;/,
+    );
     expect(contrastRatio('#ffffff', '#bd3d2d')).toBeGreaterThanOrEqual(4.5);
   });
 });

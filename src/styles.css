@@ -83,6 +83,9 @@ a {
 
 .site-header__brand,
 .site-footer__brand {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   font-family: Georgia, "Times New Roman", serif;
   font-size: 1.35rem;
   font-weight: 700;

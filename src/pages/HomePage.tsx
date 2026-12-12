@@ -26,11 +26,11 @@ export function HomePage() {
               <h1 id="hero-title">{siteContent.hero.title}</h1>
               <p className="hero__description">{siteContent.hero.description}</p>
               <div className="button-row">
-                <a className="button button--primary" href="/favoritesmenu">
-                  Lihat menu favorit
+                <a className="button button--primary" href={siteContent.heroActions.menu.href}>
+                  {siteContent.heroActions.menu.label}
                 </a>
-                <a className="button button--secondary" href="#kontak">
-                  Hubungi kami
+                <a className="button button--secondary" href={siteContent.heroActions.contact.href}>
+                  {siteContent.heroActions.contact.label}
                 </a>
               </div>
             </div>
@@ -44,8 +44,8 @@ export function HomePage() {
               <p className="section-context">Prasmanan harian</p>
               <h2 id="buffet-heading">Datang, pilih, dan nikmati sesuai selera Anda.</h2>
               <p>
-                Di Vegesiantar, makanan vegetarian terasa hangat, akrab, dan mudah dinikmati.
-                Ambil pilihan yang Anda suka dari prasmanan, lalu nikmati waktu makan dengan tenang.
+                Tersedia pilihan prasmanan vegetarian untuk kebutuhan makan sehari-hari. Lihat pilihan
+                yang tersedia saat berkunjung.
               </p>
             </div>
             <PhotoSlot className="content-section__photo" photo={buffetPhoto} />
@@ -56,7 +56,7 @@ export function HomePage() {
           <div className="page-width">
             <div className="home-services__heading">
               <p className="section-context">Untuk berbagai kebutuhan</p>
-              <h2 id="services-heading">Satu dapur vegetarian, banyak cara untuk menikmatinya.</h2>
+              <h2 id="services-heading">Pilihan vegetarian untuk berbagai kebutuhan.</h2>
             </div>
             <div className="home-services__list">
               {siteContent.offers.map((offer, index) => (
@@ -81,11 +81,11 @@ export function HomePage() {
               <p className="section-context">Katering dan acara</p>
               <h2 id="catering-heading">Hidangan vegetarian untuk momen yang ingin dibagikan.</h2>
               <p>
-                Untuk pertemuan, perayaan keluarga, atau acara komunitas, Vegesiantar siap menjadi
-                bagian dari meja makan Anda. Diskusikan kebutuhan acara Anda bersama kami.
+                Untuk pertemuan, perayaan keluarga, atau acara komunitas, hubungi Vegesiantar untuk
+                mendiskusikan kebutuhan acara Anda.
               </p>
-              <a className="text-link" href="#kontak">
-                Hubungi Vegesiantar
+              <a className="text-link" href={siteContent.cateringAction.href}>
+                {siteContent.cateringAction.label}
               </a>
             </div>
           </div>

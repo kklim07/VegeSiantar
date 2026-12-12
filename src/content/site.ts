@@ -42,43 +42,30 @@ export const siteContent = {
   ],
   favoritesNavigation: [{ href: '/', label: 'Beranda' }],
   headerAction: { href: '#kontak', label: 'Hubungi Kami' },
+  heroActions: {
+    menu: { href: '/favoritesmenu', label: 'Lihat menu favorit' },
+    contact: { href: '#kontak', label: 'Hubungi kami' },
+  },
+  cateringAction: { href: '#kontak', label: 'Hubungi Vegesiantar' },
   hero: {
     title: 'Vegetarian yang terasa seperti rumah.',
-    description:
-      'Prasmanan hangat untuk makan sehari-hari dan hidangan vegetarian untuk berbagai acara.',
+    description: 'Prasmanan vegetarian untuk makan sehari-hari dan berbagai acara.',
   },
-  promise: [
-    {
-      title: '100% vegetarian',
-      description: 'Semua pilihan dibuat tanpa daging dan ikan.',
-    },
-    {
-      title: 'Rasa yang familiar',
-      description: 'Sajian rumahan yang hangat dan memuaskan.',
-    },
-    {
-      title: 'Untuk makan atau acara',
-      description: 'Datang langsung atau diskusikan kebutuhan acara Anda di lokasi.',
-    },
-  ],
   offers: [
     {
       id: 'prasmanan',
       title: 'Prasmanan Harian',
-      description:
-        'Pilih sendiri menu hangat Anda dan nikmati makan vegetarian yang mudah, lezat, dan mengenyangkan.',
+      description: 'Pilihan prasmanan vegetarian untuk kebutuhan makan sehari-hari.',
     },
     {
       id: 'katering',
       title: 'Katering & Acara',
-      description:
-        'Hidangan vegetarian untuk rapat, perayaan keluarga, dan acara komunitas dengan jumlah porsi sesuai kebutuhan.',
+      description: 'Pilihan vegetarian untuk rapat, perayaan keluarga, dan acara komunitas.',
     },
     {
       id: 'kemitraan',
       title: 'Pilihan untuk Berbagi',
-      description:
-        'Hidangan vegetarian yang dapat disiapkan untuk berbagai kebutuhan makan bersama.',
+      description: 'Pilihan menu vegetarian untuk kebutuhan makan bersama.',
     },
   ] satisfies Offer[],
   favorites: [
