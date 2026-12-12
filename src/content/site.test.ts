@@ -27,4 +27,26 @@ describe('siteContent', () => {
     expect(partnership?.description).toContain('Kami menyediakan makanan siap jual');
     expect(partnership?.description).not.toContain('Kami kirim');
   });
+
+  it('keeps four photo-ready favorite menu entries available for the menu list', () => {
+    const favorites = siteContent.favorites;
+
+    expect(favorites).toHaveLength(4);
+
+    for (const favorite of favorites) {
+      expect(favorite.title.trim()).not.toBe('');
+      expect(favorite.description.trim()).not.toBe('');
+      expect(favorite.photo.alt.trim()).not.toBe('');
+      expect(`${favorite.title} ${favorite.description}`).not.toMatch(/reseller|franchise/i);
+    }
+  });
+
+  it('keeps the owner-provided contact destinations normalized', () => {
+    expect(siteContent.contact).toEqual({
+      phoneLabel: '+62 821-7804-7070',
+      telephoneUrl: 'tel:+6282178047070',
+      whatsappUrl: 'https://wa.me/6282178047070',
+      instagramUrl: 'https://www.instagram.com/rmsiantarvegetarian/',
+    });
+  });
 });

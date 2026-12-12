@@ -1,5 +1,5 @@
 export type PhotoReference = {
-  id: 'hero' | 'buffet' | 'catering';
+  id: string;
   src?: string;
   alt: string;
   label: string;
@@ -11,9 +11,29 @@ export type Offer = {
   description: string;
 };
 
+export type FavoriteMenu = {
+  id: string;
+  title: string;
+  description: string;
+  photo: PhotoReference;
+};
+
+export type ContactDetails = {
+  phoneLabel: string;
+  telephoneUrl: string;
+  whatsappUrl: string;
+  instagramUrl: string;
+};
+
 export const siteContent = {
   brandName: 'Vegesiantar',
   locationUrl: 'https://maps.app.goo.gl/cz4yLx5sRDxZMQPJ6',
+  contact: {
+    phoneLabel: '+62 821-7804-7070',
+    telephoneUrl: 'tel:+6282178047070',
+    whatsappUrl: 'https://wa.me/6282178047070',
+    instagramUrl: 'https://www.instagram.com/rmsiantarvegetarian/',
+  } satisfies ContactDetails,
   navigation: [
     { href: '#prasmanan', label: 'Prasmanan' },
     { href: '#katering', label: 'Katering & Acara' },
@@ -59,6 +79,48 @@ export const siteContent = {
         'Kami menyediakan makanan siap jual; Anda dapat menyajikannya dengan merek usaha sendiri.',
     },
   ] satisfies Offer[],
+  favorites: [
+    {
+      id: 'favorite-01',
+      title: 'Menu favorit 01',
+      description: 'Nama dan deskripsi menu akan diperbarui.',
+      photo: {
+        id: 'favorite-01',
+        alt: 'Foto menu favorit 01 Vegesiantar',
+        label: 'Foto menu favorit 01',
+      },
+    },
+    {
+      id: 'favorite-02',
+      title: 'Menu favorit 02',
+      description: 'Nama dan deskripsi menu akan diperbarui.',
+      photo: {
+        id: 'favorite-02',
+        alt: 'Foto menu favorit 02 Vegesiantar',
+        label: 'Foto menu favorit 02',
+      },
+    },
+    {
+      id: 'favorite-03',
+      title: 'Menu favorit 03',
+      description: 'Nama dan deskripsi menu akan diperbarui.',
+      photo: {
+        id: 'favorite-03',
+        alt: 'Foto menu favorit 03 Vegesiantar',
+        label: 'Foto menu favorit 03',
+      },
+    },
+    {
+      id: 'favorite-04',
+      title: 'Menu favorit 04',
+      description: 'Nama dan deskripsi menu akan diperbarui.',
+      photo: {
+        id: 'favorite-04',
+        alt: 'Foto menu favorit 04 Vegesiantar',
+        label: 'Foto menu favorit 04',
+      },
+    },
+  ] satisfies FavoriteMenu[],
   photos: [
     {
       id: 'hero',
