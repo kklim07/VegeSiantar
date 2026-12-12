@@ -6,17 +6,17 @@ merah bata yang dipilih untuk tetap nyaman dibaca oleh semua usia.
 
 ## Jalankan di komputer Anda
 
-Gunakan Node.js LTS dan pnpm.
+Gunakan Node.js LTS dan npm.
 
 ```bash
-pnpm install
-pnpm dev
+npm install
+npm run dev
 ```
 
 Buka alamat yang ditampilkan Vite di browser. Untuk membuat berkas produksi:
 
 ```bash
-pnpm build
+npm run build
 ```
 
 Hasilnya ada di folder `dist/`.
@@ -58,7 +58,7 @@ dan mendukung SPA fallback. Setelah Anda login ke akun Cloudflare yang benar,
 jalankan sendiri:
 
 ```bash
-pnpm deploy
+npm run deploy
 ```
 
 Perintah tersebut melakukan build lalu mengunggah ke Cloudflare Workers. Codex

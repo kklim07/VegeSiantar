@@ -24,7 +24,7 @@
 - All CTAs must lead to a real, appropriate destination or on-page section; no fake submissions.
 - Hero image fallback must remain readable when no photo exists.
 - Google Maps link must use the user-supplied URL and open safely in a new tab.
-- `npm run build` / `pnpm build` must produce Cloudflare-deployable `dist/` assets without shipping preview-only assets.
+- `npm run build` must produce Cloudflare-deployable `dist/` assets without shipping preview-only assets.
 
 ---
 
@@ -42,7 +42,7 @@ Create `src/content/site.test.ts` that asserts the supplied Google Maps URL is p
 
 - [ ] **Step 2: Run the content test to verify it fails**
 
-Run: `pnpm test --run src/content/site.test.ts`
+Run: `npm test -- --run src/content/site.test.ts`
 Expected: FAIL because the project and `siteContent` module do not exist.
 
 - [ ] **Step 3: Implement project configuration and `siteContent`**
@@ -51,7 +51,7 @@ Create the Vite/Vitest foundation and define `siteContent` as the only source of
 
 - [ ] **Step 4: Run the content test and production build**
 
-Run: `pnpm test --run src/content/site.test.ts && pnpm build`
+Run: `npm test -- --run src/content/site.test.ts && npm run build`
 Expected: PASS; Vite emits `dist/`.
 
 ### Task 2: Build accessible primitive components from tests
@@ -69,7 +69,7 @@ Test that `PhotoSlot` renders a labeled accessible placeholder when its source i
 
 - [ ] **Step 2: Run component tests to verify they fail**
 
-Run: `pnpm test --run src/components/PhotoSlot.test.tsx src/components/SiteHeader.test.tsx`
+Run: `npm test -- --run src/components/PhotoSlot.test.tsx src/components/SiteHeader.test.tsx`
 Expected: FAIL because components do not exist.
 
 - [ ] **Step 3: Implement the minimal components**
@@ -78,7 +78,7 @@ Use semantic header/nav elements. The menu must use a button with `aria-expanded
 
 - [ ] **Step 4: Run component tests**
 
-Run: `pnpm test --run src/components/PhotoSlot.test.tsx src/components/SiteHeader.test.tsx`
+Run: `npm test -- --run src/components/PhotoSlot.test.tsx src/components/SiteHeader.test.tsx`
 Expected: PASS.
 
 ### Task 3: Compose the landing page and responsive theme
@@ -97,7 +97,7 @@ Test that the page renders the hero heading and all three offers, that the Maps 
 
 - [ ] **Step 2: Run page test to verify it fails**
 
-Run: `pnpm test --run src/App.test.tsx`
+Run: `npm test -- --run src/App.test.tsx`
 Expected: FAIL because `App` does not exist.
 
 - [ ] **Step 3: Implement `App` and Theme B styles**
@@ -106,7 +106,7 @@ Create sections for hero, vegetarian promise, daily buffet, catering/events, par
 
 - [ ] **Step 4: Run page tests and full suite**
 
-Run: `pnpm test --run && pnpm build`
+Run: `npm test -- --run && npm run build`
 Expected: PASS; production build completes.
 
 ### Task 4: Document local use and Cloudflare handoff
@@ -120,20 +120,20 @@ Expected: PASS; production build completes.
 
 - [ ] **Step 1: Write a failing documentation check**
 
-Add `src/content/readme-contract.test.ts` that reads `README.md` and asserts it includes `pnpm dev`, `pnpm build`, `pnpm deploy`, and the `src/content/site.ts` photo-update path.
+Add `src/content/readme-contract.test.ts` that reads `README.md` and asserts it includes `npm run dev`, `npm run build`, `npm run deploy`, and the `src/content/site.ts` photo-update path.
 
 - [ ] **Step 2: Run the documentation check to verify it fails**
 
-Run: `pnpm test --run src/content/readme-contract.test.ts`
+Run: `npm test -- --run src/content/readme-contract.test.ts`
 Expected: FAIL because the required handoff instructions are absent.
 
 - [ ] **Step 3: Write the handoff instructions**
 
-Document that actual images belong in `public/images/` and are enabled by assigning their path and alt text in `src/content/site.ts`; document `pnpm build` and the user-controlled `pnpm deploy` action.
+Document that actual images belong in `public/images/` and are enabled by assigning their path and alt text in `src/content/site.ts`; document `npm run build` and the user-controlled `npm run deploy` action.
 
 - [ ] **Step 4: Run the full suite and build**
 
-Run: `pnpm test --run && pnpm build`
+Run: `npm test -- --run && npm run build`
 Expected: PASS.
 
 ### Task 5: Rendered responsive verification
@@ -147,7 +147,7 @@ Expected: PASS.
 
 - [ ] **Step 1: Start the development server**
 
-Run: `pnpm dev --host 127.0.0.1`
+Run: `npm run dev -- --host 127.0.0.1`
 Expected: Vite reports a local URL.
 
 - [ ] **Step 2: Verify the primary flow on desktop and mobile**
