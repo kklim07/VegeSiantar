@@ -21,9 +21,6 @@ export function PhotoSlot({ photo, priority = false, className = '' }: PhotoSlot
 
   return (
     <div className={`photo-slot photo-slot--placeholder ${className}`.trim()} role="img" aria-label={photo.label}>
-      <span className="photo-slot__mark" aria-hidden="true">
-        ✦
-      </span>
       <strong>{photo.label}</strong>
       <span>Foto asli akan ditambahkan di sini.</span>
     </div>

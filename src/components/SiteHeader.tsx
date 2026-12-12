@@ -29,7 +29,6 @@ export function SiteHeader({
         aria-label={`${brandName} beranda`}
         onClick={() => setMenuOpen(false)}
       >
-        <span className="site-header__leaf" aria-hidden="true" />
         <span>{brandName}</span>
       </a>
       <button

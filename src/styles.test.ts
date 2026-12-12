@@ -22,13 +22,18 @@ function contrastRatio(first: string, second: string) {
   return (lighter + 0.05) / (darker + 0.05);
 }
 
-describe('accessibility color contract', () => {
-  it('uses accessible colors for primary action labels and partnership body copy', () => {
-    expect(styles).toContain('--action-clay: #bc4933;');
-    expect(styles).toContain('--partner-copy: #d8e8d4;');
-    expect(styles).toContain('background: var(--action-clay);');
-    expect(styles).toContain('.partner p:not(.section-label) { color: var(--partner-copy); }');
-    expect(contrastRatio('#ffffff', '#bc4933')).toBeGreaterThanOrEqual(4.5);
-    expect(contrastRatio('#d8e8d4', '#0b504e')).toBeGreaterThanOrEqual(4.5);
+describe('menu-paper visual contract', () => {
+  it('uses the approved paper, ink, tomato, and hairline list system accessibly', () => {
+    expect(styles).toContain('--paper: #f4efe4;');
+    expect(styles).toContain('--ink: #123c2b;');
+    expect(styles).toContain('--tomato: #bd3d2d;');
+    expect(styles).toContain('--rule: #c8c2b6;');
+    expect(styles).toContain('background: var(--tomato);');
+    expect(styles).toContain('.favorites-menu__list');
+    expect(styles).toContain('.favorites-menu__row');
+    expect(styles).toContain('.contact-section');
+    expect(styles).toContain('grid-template-columns: 1fr;');
+    expect(styles).not.toContain('linear-gradient');
+    expect(contrastRatio('#ffffff', '#bd3d2d')).toBeGreaterThanOrEqual(4.5);
   });
 });

@@ -16,6 +16,7 @@ describe('PhotoSlot', () => {
 
     expect(screen.getByRole('img', { name: 'Foto utama Vegesiantar' })).toBeInTheDocument();
     expect(screen.getByText('Foto utama Vegesiantar')).toBeInTheDocument();
+    expect(screen.queryByText('✦')).not.toBeInTheDocument();
   });
 
   it('renders supplied photos with the configured alt text', () => {

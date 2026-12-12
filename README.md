@@ -1,8 +1,13 @@
 # Vegesiantar
 
-Landing page React untuk Vegesiantar: prasmanan vegetarian, katering acara, dan
-kemitraan usaha makanan vegetarian. Desain memakai tema teal, jade, krem, dan
-merah bata yang dipilih untuk tetap nyaman dibaca oleh semua usia.
+Situs React untuk Vegesiantar: prasmanan vegetarian, katering acara, dan daftar
+menu favorit. Halaman dibuat dengan tata letak sederhana, kontras yang jelas,
+dan ukuran teks yang nyaman dibaca lintas usia.
+
+## Halaman yang tersedia
+
+- `/` — halaman utama Vegesiantar.
+- `/favoritesmenu` — daftar Menu Favorit dengan foto, judul, dan deskripsi setiap menu.
 
 ## Jalankan di komputer Anda
 
@@ -51,6 +56,37 @@ Pastikan teks `alt` tetap menggambarkan foto dengan benar.
 Tanpa `src`, situs sengaja menampilkan slot foto yang rapi—tidak ada foto AI yang
 diklaim sebagai foto restoran.
 
+### Foto dan teks Menu Favorit
+
+Tambahkan satu foto asli untuk setiap baris favorit, misalnya:
+
+```text
+public/images/menu-favorit-01.jpg
+public/images/menu-favorit-02.jpg
+public/images/menu-favorit-03.jpg
+public/images/menu-favorit-04.jpg
+```
+
+Di `siteContent.favorites`, ganti judul dan deskripsi sementara lalu isi setiap
+`photo.src`. Contoh untuk baris pertama:
+
+```ts
+{
+  id: 'favorite-01',
+  title: 'Nama menu asli',
+  description: 'Deskripsi singkat menu asli.',
+  photo: {
+    id: 'favorite-01',
+    src: '/images/menu-favorit-01.jpg',
+    alt: 'Deskripsi foto menu asli Vegesiantar',
+    label: 'Foto menu favorit 01',
+  },
+}
+```
+
+Simpan foto di `public/images/`, lalu gunakan path yang dimulai dengan `/images/`.
+Setelah diperbarui, cek langsung halaman `/favoritesmenu` di browser.
+
 ## Deploy ke Cloudflare Workers
 
 Konfigurasi `wrangler.jsonc` sudah diarahkan ke aset statis hasil Vite (`dist/`)
@@ -58,7 +94,7 @@ dan mendukung SPA fallback. Setelah Anda login ke akun Cloudflare yang benar,
 jalankan sendiri:
 
 ```bash
-pnpm deploy
+pnpm run deploy
 ```
 
 Perintah tersebut melakukan build lalu mengunggah ke Cloudflare Workers. Codex
@@ -67,6 +103,6 @@ tidak menjalankan deploy ini agar Anda tetap mengontrol akun dan domain
 
 ## Yang perlu diperbarui nanti
 
-- Foto asli restoran, prasmanan, dan katering.
-- Nomor WhatsApp atau email bisnis jika Anda ingin tombol pesan langsung.
-- Menu, harga, jam buka, atau area layanan—setelah informasi tersebut dikonfirmasi.
+- Foto asli restoran, prasmanan, katering, dan Menu Favorit.
+- Judul serta deskripsi menu favorit yang masih sementara.
+- Jam buka atau informasi layanan lain—setelah informasi tersebut dikonfirmasi.
