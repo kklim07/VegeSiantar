@@ -35,13 +35,13 @@ export const siteContent = {
     instagramUrl: 'https://www.instagram.com/rmsiantarvegetarian/',
   } satisfies ContactDetails,
   navigation: [
-    { href: '/favoritesmenu', label: 'Menu Favorit' },
     { href: '#prasmanan', label: 'Prasmanan' },
     { href: '#katering', label: 'Katering' },
     { href: '#kontak', label: 'Kontak' },
   ],
   favoritesNavigation: [{ href: '/', label: 'Beranda' }],
-  headerAction: { href: '#kontak', label: 'Hubungi Kami' },
+  headerAction: { href: '/favoritesmenu', label: 'Menu Favorit' },
+  favoritesHeaderAction: { href: '#kontak', label: 'Hubungi Kami' },
   heroActions: {
     menu: { href: '/favoritesmenu', label: 'Lihat menu favorit' },
     contact: { href: '#kontak', label: 'Hubungi kami' },

@@ -37,6 +37,9 @@ describe('siteContent', () => {
       menu: { href: '/favoritesmenu', label: 'Lihat menu favorit' },
       contact: { href: '#kontak', label: 'Hubungi kami' },
     });
+    expect(siteContent.headerAction).toEqual({ href: '/favoritesmenu', label: 'Menu Favorit' });
+    expect(siteContent.favoritesHeaderAction).toEqual({ href: '#kontak', label: 'Hubungi Kami' });
+    expect(siteContent.navigation.map((link) => link.href)).not.toContain('/favoritesmenu');
   });
 
   it('maps every supplied menu photo while leaving public menu copy blank', () => {

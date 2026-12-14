@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import { App } from './App';
 import { siteContent } from './content/site';
 
@@ -13,12 +13,21 @@ describe('App', () => {
     window.history.replaceState({}, '', '/');
   });
 
-  it('links the home page hero to the dedicated favorites menu route', () => {
+  it('keeps the favorites menu reachable from both the persistent header action and hero', () => {
     renderAt('/');
 
     expect(
       screen.getByRole('heading', { level: 1, name: siteContent.hero.title }),
     ).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Menu Favorit' })).toHaveAttribute(
+      'href',
+      '/favoritesmenu',
+    );
+    expect(
+      within(screen.getByRole('navigation', { name: 'Navigasi utama' })).queryByRole('link', {
+        name: 'Menu Favorit',
+      }),
+    ).not.toBeInTheDocument();
     expect(screen.getByRole('link', { name: siteContent.heroActions.menu.label })).toHaveAttribute(
       'href',
       siteContent.heroActions.menu.href,
@@ -39,6 +48,7 @@ describe('App', () => {
     expect(screen.getByRole('heading', { level: 1, name: 'Menu Favorit' })).toBeInTheDocument();
     expect(screen.getByText('Koleksi menu vegetarian Vegesiantar.')).toBeInTheDocument();
     expect(document.body).not.toHaveTextContent(/reseller|franchise/i);
+    expect(screen.getByRole('link', { name: 'Hubungi Kami' })).toHaveAttribute('href', '#kontak');
 
     const renderedMenuImages = screen.getAllByRole('img');
 

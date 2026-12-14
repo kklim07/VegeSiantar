@@ -13,7 +13,7 @@ export function FavoritesMenuPage() {
         brandName={siteContent.brandName}
         homeHref="/"
         links={siteContent.favoritesNavigation}
-        action={siteContent.headerAction}
+        action={siteContent.favoritesHeaderAction}
       />
 
       <main>
