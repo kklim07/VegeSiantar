@@ -445,6 +445,10 @@ a {
   border-bottom: 1px solid var(--rule);
 }
 
+.favorites-menu__row[data-has-copy="false"] {
+  grid-template-columns: 64px minmax(220px, 560px);
+}
+
 .favorites-menu__photo {
   width: 100%;
   min-height: 210px;
@@ -656,6 +660,10 @@ a {
     grid-template-columns: 1fr;
     gap: 16px;
     padding: 24px 0 28px;
+  }
+
+  .favorites-menu__row[data-has-copy="false"] {
+    grid-template-columns: 1fr;
   }
 
   .favorites-menu__number {

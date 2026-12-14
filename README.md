@@ -30,62 +30,18 @@ Hasilnya ada di folder `dist/`.
 > aplikasi ChatGPT, gunakan Node.js LTS standar yang diinstal untuk development;
 > Node bawaan aplikasi tersebut bukan runtime development yang direkomendasikan.
 
-## Tambahkan foto asli Vegesiantar
+## Foto Vegesiantar
 
-Simpan foto original yang sudah Anda pilih di `public/images/`. Contoh nama yang
-mudah dikelola:
+Foto yang Anda berikan sudah dioptimalkan sebagai WebP di
+`public/images/menu/`, dari `image-0.webp` sampai `image-20.webp`.
 
-```text
-public/images/hero.jpg
-public/images/prasmanan.jpg
-public/images/katering.jpg
-```
+- `image-0.webp`, `image-1.webp`, dan `image-2.webp` dipakai di halaman utama.
+- Semua 21 foto tampil di `/favoritesmenu`.
 
-Kemudian buka `src/content/site.ts` dan isi properti `src` pada foto yang sesuai.
-Pastikan teks `alt` tetap menggambarkan foto dengan benar.
-
-```ts
-{
-  id: 'hero',
-  src: '/images/hero.jpg',
-  alt: 'Sajian prasmanan vegetarian Vegesiantar',
-  label: 'Foto utama Vegesiantar',
-}
-```
-
-Tanpa `src`, situs sengaja menampilkan slot foto yang rapi—tidak ada foto AI yang
-diklaim sebagai foto restoran.
-
-### Foto dan teks Menu Favorit
-
-Tambahkan satu foto asli untuk setiap baris favorit, misalnya:
-
-```text
-public/images/menu-favorit-01.jpg
-public/images/menu-favorit-02.jpg
-public/images/menu-favorit-03.jpg
-public/images/menu-favorit-04.jpg
-```
-
-Di `siteContent.favorites`, ganti judul dan deskripsi sementara lalu isi setiap
-`photo.src`. Contoh untuk baris pertama:
-
-```ts
-{
-  id: 'favorite-01',
-  title: 'Nama menu asli',
-  description: 'Deskripsi singkat menu asli.',
-  photo: {
-    id: 'favorite-01',
-    src: '/images/menu-favorit-01.jpg',
-    alt: 'Deskripsi foto menu asli Vegesiantar',
-    label: 'Foto menu favorit 01',
-  },
-}
-```
-
-Simpan foto di `public/images/`, lalu gunakan path yang dimulai dengan `/images/`.
-Setelah diperbarui, cek langsung halaman `/favoritesmenu` di browser.
+Nama dan deskripsi Menu Favorit memang dikosongkan untuk saat ini. Ketika teksnya
+sudah siap, isi `title` dan `description` pada entri terkait di
+`siteContent.favorites` di `src/content/site.ts`. Setiap `photo.src` sudah mengarah
+ke aset WebP yang sesuai. Pastikan teks `alt` tetap menggambarkan foto dengan benar.
 
 ## Deploy ke Cloudflare Workers
 
@@ -103,6 +59,5 @@ tidak menjalankan deploy ini agar Anda tetap mengontrol akun dan domain
 
 ## Yang perlu diperbarui nanti
 
-- Foto asli restoran, prasmanan, katering, dan Menu Favorit.
-- Judul serta deskripsi menu favorit yang masih sementara.
+- Nama dan deskripsi Menu Favorit saat sudah final.
 - Jam buka atau informasi layanan lain—setelah informasi tersebut dikonfirmasi.

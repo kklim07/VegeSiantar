@@ -40,9 +40,12 @@ describe('App', () => {
     expect(screen.getByText('Koleksi menu vegetarian Vegesiantar.')).toBeInTheDocument();
     expect(document.body).not.toHaveTextContent(/reseller|franchise/i);
 
-    for (const favorite of siteContent.favorites) {
-      expect(screen.getByRole('heading', { name: favorite.title })).toBeInTheDocument();
-    }
+    const renderedMenuImages = screen.getAllByRole('img');
+
+    expect(renderedMenuImages).toHaveLength(21);
+    expect(renderedMenuImages.map((image) => image.getAttribute('src'))).toEqual(
+      siteContent.favorites.map((favorite) => favorite.photo.src),
+    );
   });
 
   it('keeps the home page available for unrecognized paths', () => {

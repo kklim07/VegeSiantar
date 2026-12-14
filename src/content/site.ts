@@ -68,61 +68,37 @@ export const siteContent = {
       description: 'Pilihan menu vegetarian untuk kebutuhan makan bersama.',
     },
   ] satisfies Offer[],
-  favorites: [
-    {
-      id: 'favorite-01',
-      title: 'Menu favorit 01',
-      description: 'Nama dan deskripsi menu akan diperbarui.',
+  favorites: Array.from({ length: 21 }, (_, imageIndex) => {
+    const menuNumber = String(imageIndex + 1).padStart(2, '0');
+
+    return {
+      id: `favorite-${menuNumber}`,
+      title: '',
+      description: '',
       photo: {
-        id: 'favorite-01',
-        alt: 'Foto menu favorit 01 Vegesiantar',
-        label: 'Foto menu favorit 01',
+        id: `favorite-${menuNumber}`,
+        src: `/images/menu/image-${imageIndex}.webp`,
+        alt: `Foto menu vegetarian Vegesiantar ${menuNumber}`,
+        label: `Foto menu ${menuNumber}`,
       },
-    },
-    {
-      id: 'favorite-02',
-      title: 'Menu favorit 02',
-      description: 'Nama dan deskripsi menu akan diperbarui.',
-      photo: {
-        id: 'favorite-02',
-        alt: 'Foto menu favorit 02 Vegesiantar',
-        label: 'Foto menu favorit 02',
-      },
-    },
-    {
-      id: 'favorite-03',
-      title: 'Menu favorit 03',
-      description: 'Nama dan deskripsi menu akan diperbarui.',
-      photo: {
-        id: 'favorite-03',
-        alt: 'Foto menu favorit 03 Vegesiantar',
-        label: 'Foto menu favorit 03',
-      },
-    },
-    {
-      id: 'favorite-04',
-      title: 'Menu favorit 04',
-      description: 'Nama dan deskripsi menu akan diperbarui.',
-      photo: {
-        id: 'favorite-04',
-        alt: 'Foto menu favorit 04 Vegesiantar',
-        label: 'Foto menu favorit 04',
-      },
-    },
-  ] satisfies FavoriteMenu[],
+    };
+  }) satisfies FavoriteMenu[],
   photos: [
     {
       id: 'hero',
+      src: '/images/menu/image-0.webp',
       alt: 'Sajian prasmanan vegetarian Vegesiantar',
       label: 'Foto utama Vegesiantar',
     },
     {
       id: 'buffet',
+      src: '/images/menu/image-1.webp',
       alt: 'Pilihan menu prasmanan vegetarian Vegesiantar',
       label: 'Foto prasmanan vegetarian',
     },
     {
       id: 'catering',
+      src: '/images/menu/image-2.webp',
       alt: 'Hidangan vegetarian Vegesiantar untuk katering acara',
       label: 'Foto katering dan acara',
     },

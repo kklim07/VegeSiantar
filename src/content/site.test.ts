@@ -1,3 +1,5 @@
+import { existsSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { siteContent } from './site';
 
@@ -37,17 +39,56 @@ describe('siteContent', () => {
     });
   });
 
-  it('keeps four photo-ready favorite menu entries available for the menu list', () => {
-    const favorites = siteContent.favorites;
+  it('maps every supplied menu photo while leaving public menu copy blank', () => {
+    const suppliedImageSources = [
+      '/images/menu/image-0.webp',
+      '/images/menu/image-1.webp',
+      '/images/menu/image-2.webp',
+      '/images/menu/image-3.webp',
+      '/images/menu/image-4.webp',
+      '/images/menu/image-5.webp',
+      '/images/menu/image-6.webp',
+      '/images/menu/image-7.webp',
+      '/images/menu/image-8.webp',
+      '/images/menu/image-9.webp',
+      '/images/menu/image-10.webp',
+      '/images/menu/image-11.webp',
+      '/images/menu/image-12.webp',
+      '/images/menu/image-13.webp',
+      '/images/menu/image-14.webp',
+      '/images/menu/image-15.webp',
+      '/images/menu/image-16.webp',
+      '/images/menu/image-17.webp',
+      '/images/menu/image-18.webp',
+      '/images/menu/image-19.webp',
+      '/images/menu/image-20.webp',
+    ];
 
-    expect(favorites).toHaveLength(4);
+    expect(siteContent.favorites).toHaveLength(21);
+    expect(siteContent.favorites.map((favorite) => favorite.photo.src)).toEqual(suppliedImageSources);
+    expect(siteContent.favorites.map((favorite) => favorite.title)).toEqual(Array(21).fill(''));
+    expect(siteContent.favorites.map((favorite) => favorite.description)).toEqual(Array(21).fill(''));
 
-    for (const favorite of favorites) {
-      expect(favorite.title.trim()).not.toBe('');
-      expect(favorite.description.trim()).not.toBe('');
-      expect(favorite.photo.alt.trim()).not.toBe('');
-      expect(`${favorite.title} ${favorite.description}`).not.toMatch(/reseller|franchise/i);
+    for (const imageIndex of Array.from({ length: 21 }, (_, index) => index)) {
+      expect(
+        existsSync(resolve(process.cwd(), `public/images/menu/image-${imageIndex}.webp`)),
+      ).toBe(true);
     }
+
+    for (const favorite of siteContent.favorites) {
+      expect(favorite.photo.alt.trim()).not.toBe('');
+      expect(`${favorite.title} ${favorite.description} ${favorite.photo.alt}`).not.toMatch(
+        /reseller|franchise/i,
+      );
+    }
+  });
+
+  it('uses the first three supplied photos across the landing page', () => {
+    expect(siteContent.photos.map((photo) => photo.src)).toEqual([
+      '/images/menu/image-0.webp',
+      '/images/menu/image-1.webp',
+      '/images/menu/image-2.webp',
+    ]);
   });
 
   it('keeps the owner-provided contact destinations normalized', () => {
